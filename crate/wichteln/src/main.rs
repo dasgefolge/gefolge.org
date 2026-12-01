@@ -3,9 +3,12 @@ use {
         collections::HashMap,
         iter,
     },
-    chrono::prelude::*,
-    chrono_tz::Europe,
     itertools::Itertools as _,
+    jiff::{
+        Timestamp,
+        civil,
+    },
+    jiff_chrono_conversions::ToChrono as _,
     rand::{
         prelude::*,
         rng,
@@ -18,7 +21,6 @@ use {
         postgres::PgConnectOptions,
         types::Json,
     },
-    wheel::traits::LocalResultExt as _,
     gefolge_web_lib::{
         event::{
             self,
@@ -77,19 +79,19 @@ struct Args {
     #[clap(long, conflicts_with("date"))]
     now: bool,
     #[clap(required_unless_present("now"))]
-    date: Option<NaiveDate>,
+    date: Option<civil::Date>,
     external_signups: Vec<UserId>,
 }
 
 #[derive(Debug, thiserror::Error)]
 enum Error {
     #[error(transparent)] Heliocron(#[from] heliocron::sleep::Error),
+    #[error(transparent)] Jiff(#[from] jiff::Error),
     #[error(transparent)] Peter(#[from] peter_ipc::Error),
     #[error(transparent)] Sql(#[from] sqlx::Error),
-    #[error(transparent)] TimeFromLocal(#[from] wheel::traits::TimeFromLocalError<DateTime<chrono_tz::Tz>>),
     #[error("no Sil event defined for {year}")]
     NoEvent {
-        year: i32
+        year: i16,
     },
 }
 
@@ -98,15 +100,15 @@ async fn main(Args { now, date, external_signups }: Args) -> Result<(), Error> {
     let year = match (now, date) {
         (false, None) => unreachable!("should be prevented by #[clap(required_unless_present)]"),
         (false, Some(date)) => {
-            heliocron::sleep::sleep_until(date.and_time(NaiveTime::MIN).and_local_timezone(Europe::Berlin).single_ok()?).await?;
+            heliocron::sleep::sleep_until(date.at(0, 0, 0, 0).in_tz("Europe/Berlin")?.to_chrono()).await?;
             date.year()
         }
-        (true, None) => Utc::now().with_timezone(&Europe::Berlin).year(),
+        (true, None) => Timestamp::now().in_tz("Europe/Berlin")?.year(),
         (true, Some(_)) => unreachable!("should be prevented by #[clap(conflicts_with)]"),
     };
     let db_pool = PgPool::connect_with(PgConnectOptions::default().username("fenhl").database("gefolge").application_name("gefolge-wichteln")).await?;
     let mut transaction = db_pool.begin().await?;
-    let event_id = event::Id { season: Season::Winter, year };
+    let event_id = event::Id { season: Season::Winter, year: year.into() };
     let event = Event::load(&db_pool, event_id).await?.ok_or_else(|| Error::NoEvent { year })?;
     let Json(orga) = sqlx::query_scalar!(r#"SELECT value -> 'programm' -> 'wichteln' -> 'orga' AS "orga!: _" FROM json_events WHERE id = $1"#, event_id as _).fetch_one(&db_pool).await?;
     sqlx::query!("UPDATE json_events SET value = JSONB_SET(value, '{programm,wichteln,closed}', 'true') WHERE id = $1", event_id as _).execute(&db_pool).await?;

@@ -14,6 +14,8 @@ clap = { version = "4", features = ["derive"] }
 gefolge-web-lib = { path = "../lib" }
 heliocron = { git = "https://github.com/fenhl/heliocron" }
 itertools = "0.15"
+jiff = "1"
+jiff-chrono-conversions = "0.2"
 peter-ipc = { path = "../peter-ipc" }
 rand = { version = "0.10", features = ["thread_rng"] }
 serenity = { version = "0.12", default-features = false }
