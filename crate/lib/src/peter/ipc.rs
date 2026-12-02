@@ -22,6 +22,16 @@ serenity_utils::ipc! {
         Ok(())
     }
 
+    /// Removes the View Channel permission from the existing permission override for a given channel and role.
+    async fn deny_view_channel(ctx: &Context, channel: ChannelId, role: RoleId) -> Result<(), String> {
+        channel.create_permission(ctx, PermissionOverwrite {
+            allow: Permissions::default(),
+            deny: Permissions::VIEW_CHANNEL,
+            kind: PermissionOverwriteType::Role(role),
+        }).await.map_err(|e| format!("failed to create permission overwrite: {e}"))?;
+        Ok(())
+    }
+
     /// Adds the given role to the given user. No-op if the user already has the role.
     async fn add_role(ctx: &Context, user: UserId, role: RoleId) -> Result<(), String> {
         let roles = iter::once(role).chain(GEFOLGE.member(ctx, user).await.map_err(|e| format!("failed to get member data: {e}"))?.roles.into_iter());

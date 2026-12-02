@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "SELECT id, timestamp AS \"timestamp: DateTime<Utc>\", author, summary FROM wiki WHERE title = $1 AND namespace = $2 ORDER BY timestamp DESC",
+  "query": "SELECT id, timestamp AS \"timestamp: jiff_sqlx::Timestamp\", author, summary FROM wiki WHERE title = $1 AND namespace = $2 ORDER BY timestamp DESC",
   "describe": {
     "columns": [
       {
@@ -16,7 +16,7 @@
       },
       {
         "ordinal": 1,
-        "name": "timestamp: DateTime<Utc>",
+        "name": "timestamp: jiff_sqlx::Timestamp",
         "type_info": "Timestamptz",
         "origin": {
           "Table": {
@@ -61,5 +61,5 @@
       true
     ]
   },
-  "hash": "618e01d6ec823b5914e593f1da67251cc19e99375c9603e4aecd2bb13d52c39a"
+  "hash": "a6e2617b70c2904648d11ca69efc18c09f329b40b52a93ef223154d42cb78dcc"
 }

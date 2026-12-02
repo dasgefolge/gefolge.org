@@ -5,8 +5,9 @@ use {
         io::stdout,
         str::FromStr as _,
     },
-    chrono::prelude::*,
     futures::stream::TryStreamExt as _,
+    jiff::Timestamp,
+    jiff_sqlx::ToSqlx as _,
     serde::Serialize,
     serde_json::Value as Json,
     serde_plain::derive_serialize_from_display,
@@ -66,7 +67,7 @@ derive_serialize_from_display!(Discriminator);
 #[derive(Serialize)]
 struct Profile {
     discriminator: Option<Discriminator>,
-    joined: Option<DateTime<Utc>>,
+    joined: Option<Timestamp>,
     nick: Option<String>,
     roles: BTreeSet<RoleId>,
     snowflake: UserId,
@@ -130,10 +131,10 @@ async fn main(args: Args) -> Result<i32, Error> {
                 println!("{}", id as u64);
             }
         }
-        Args::Profiles(UserIdDbSubcommand::Get { id }) => if let Some(row) = sqlx::query!(r#"SELECT discriminator, joined, nick, roles AS "roles: sqlx::types::Json<BTreeSet<RoleId>>", username FROM users WHERE snowflake = $1"#, i64::from(id)).fetch_optional(&db_pool).await? {
+        Args::Profiles(UserIdDbSubcommand::Get { id }) => if let Some(row) = sqlx::query!(r#"SELECT discriminator, joined AS "joined: jiff_sqlx::Timestamp", nick, roles AS "roles: sqlx::types::Json<BTreeSet<RoleId>>", username FROM users WHERE snowflake = $1"#, i64::from(id)).fetch_optional(&db_pool).await? {
             serde_json::to_writer(stdout(), &Profile {
                 discriminator: row.discriminator.map(Discriminator),
-                joined: row.joined,
+                joined: row.joined.map(|joined| joined.to_jiff()),
                 nick: row.nick,
                 roles: row.roles.0,
                 snowflake: id,
@@ -157,7 +158,7 @@ async fn main(args: Args) -> Result<i32, Error> {
             ",
                 i64::from(id),
                 value.remove("discriminator").and_then(|discrim| serde_json::from_value::<Option<i16>>(discrim).transpose()).transpose()?,
-                value.remove("joined").and_then(|joined| serde_json::from_value::<Option<DateTime<Utc>>>(joined).transpose()).transpose()?,
+                value.remove("joined").and_then(|joined| serde_json::from_value::<Option<Timestamp>>(joined).transpose()).transpose()?.map(|joined| joined.to_sqlx()) as _,
                 value.remove("nick").and_then(|nick| serde_json::from_value::<Option<String>>(nick).transpose()).transpose()?,
                 value.remove("roles").unwrap_or_default(),
                 serde_json::from_value::<String>(value.remove("username").ok_or(Error::JsonFormat)?)?,
@@ -173,7 +174,7 @@ async fn main(args: Args) -> Result<i32, Error> {
             ",
                 i64::from(id),
                 value.remove("discriminator").and_then(|discrim| serde_json::from_value::<Option<i16>>(discrim).transpose()).transpose()?,
-                value.remove("joined").and_then(|joined| serde_json::from_value::<Option<DateTime<Utc>>>(joined).transpose()).transpose()?,
+                value.remove("joined").and_then(|joined| serde_json::from_value::<Option<Timestamp>>(joined).transpose()).transpose()?.map(|joined| joined.to_sqlx()) as _,
                 value.remove("nick").and_then(|nick| serde_json::from_value::<Option<String>>(nick).transpose()).transpose()?,
                 value.remove("roles").unwrap_or_default(),
                 serde_json::from_value::<String>(value.remove("username").ok_or(Error::JsonFormat)?)?,

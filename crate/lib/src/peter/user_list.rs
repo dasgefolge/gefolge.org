@@ -7,6 +7,9 @@ use {
         pin::Pin,
     },
     futures::future,
+    jiff::Timestamp,
+    jiff_chrono_conversions::TryToJiff,
+    jiff_sqlx::ToSqlx as _,
     serenity::{
         model::prelude::*,
         prelude::*,
@@ -24,7 +27,7 @@ use {
 /// Add a Discord account to the list of Gefolge guild members.
 pub async fn add(pool: &PgPool, member: &Member) -> sqlx::Result<()> {
     if member.user.bot { return Ok(()) }
-    let join_date = sqlx::query_scalar("SELECT joined FROM users WHERE snowflake = $1")
+    let join_date = sqlx::query_scalar::<_, Option<jiff_sqlx::Timestamp>>("SELECT joined FROM users WHERE snowflake = $1")
         .bind(member.user.id.get() as i64)
         .fetch_optional(pool).await?
         .and_then(identity);
@@ -40,7 +43,7 @@ pub async fn add(pool: &PgPool, member: &Member) -> sqlx::Result<()> {
     ")
     .bind(member.user.id.get() as i64)
     .bind(member.user.discriminator.map(|discrim| discrim.get() as i16))
-    .bind(member.joined_at.map(|joined_at| *joined_at).or(join_date))
+    .bind(member.joined_at.map(|joined_at| TryToJiff::<Timestamp>::try_to_jiff(&*joined_at).unwrap().to_sqlx()).or(join_date))
     .bind(member.nick.as_ref().or(member.user.global_name.as_ref()))
     .bind(Json(&member.roles))
     .bind(&member.user.name)

@@ -11,12 +11,13 @@ workspace = true
 
 [features]
 peter = [
+    "dep:jiff-chrono-conversions",
+    "dep:jiff-sqlx",
     "dep:num-traits",
     "dep:quantum-werewolf",
     "serenity/model",
     "serenity/rustls_backend",
     "dep:serenity-utils",
-    "sqlx/chrono",
     "dep:twitch_helix",
     "wheel/reqwest",
     "wheel/tungstenite021",
@@ -30,6 +31,8 @@ enumset = { version = "1", features = ["serde"] }
 futures = "0.3"
 itertools = "0.15"
 jiff = { version = "1", features = ["serde"] }
+jiff-chrono-conversions = { version = "0.2", optional = true }
+jiff-sqlx = { version = "1", features = ["postgres"], optional = true }
 lazy-regex = "3"
 nonempty-collections = { version = "1", features = ["serde"] }
 num-traits = { version = "0.2", optional = true }

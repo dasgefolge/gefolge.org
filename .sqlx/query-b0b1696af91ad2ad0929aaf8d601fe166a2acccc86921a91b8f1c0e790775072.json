@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT discriminator, joined AS \"joined: jiff_sqlx::Timestamp\", nick, roles AS \"roles: sqlx::types::Json<BTreeSet<RoleId>>\", username FROM users WHERE snowflake = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "discriminator",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "discriminator"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "joined: jiff_sqlx::Timestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "joined"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "nick",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "nick"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "roles: sqlx::types::Json<BTreeSet<RoleId>>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "roles"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "username",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "b0b1696af91ad2ad0929aaf8d601fe166a2acccc86921a91b8f1c0e790775072"
+}
