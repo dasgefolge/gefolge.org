@@ -113,7 +113,7 @@ def setup(index):
             attendee_data = event.attendee_data(person)
             result = {
                 'bedsheets': attendee_data.get('bedsheets', 1),
-                'id': person.snowflake,
+                'id': str(person.snowflake),
                 'nights': {
                     f'{night:%Y-%m-%d}': {
                         'going': event.night_going(person, night),

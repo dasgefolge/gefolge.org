@@ -22,7 +22,7 @@ class EventGuest(gefolge_web.person.Guest):
     def __init__(self, event, guest_id):
         self.event = event
         self.snowflake = int(guest_id) # not actually a snowflake but uses this variable name for compatibility with the DiscordPerson class
-        if not any('via' in person and person['id'] == self.snowflake for person in event.data.get('menschen', [])):
+        if not any('via' in person and str(person['id']) == str(self.snowflake) for person in event.data.get('menschen', [])):
             raise ValueError(f'Es gibt keinen Gast mit ID {self.snowflake!r} im event {self.event!r}.')
 
     def __eq__(self, other):
@@ -221,7 +221,7 @@ class Event(metaclass=EventMeta):
     @property
     def guests(self):
         return [
-            EventGuest(self, person['id']) if person['id'] < 100 else gefolge_web.login.DiscordGuest(person['id'])
+            EventGuest(self, person['id']) if int(person['id']) < 100 else gefolge_web.login.DiscordGuest(person['id'])
             for person in self.data.get('menschen', [])
             if 'via' in person
         ]
