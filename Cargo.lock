@@ -173,7 +173,7 @@ dependencies = [
  "byteorder",
  "fallible_collections",
  "futures",
- "jiff 1.0.3",
+ "jiff 1.1.0",
  "semver",
  "thiserror 2.0.21",
  "tokio",
@@ -1402,7 +1402,7 @@ dependencies = [
  "hmac 0.13.0",
  "itermore",
  "itertools 0.15.0",
- "jiff 1.0.3",
+ "jiff 1.1.0",
  "jiff-sqlx",
  "lazy-regex",
  "log-lock",
@@ -1437,7 +1437,7 @@ version = "2.0.0"
 dependencies = [
  "clap 4.6.10",
  "futures",
- "jiff 1.0.3",
+ "jiff 1.1.0",
  "jiff-sqlx",
  "serde",
  "serde_json",
@@ -1458,7 +1458,7 @@ dependencies = [
  "enumset",
  "futures",
  "itertools 0.15.0",
- "jiff 1.0.3",
+ "jiff 1.1.0",
  "jiff-chrono-conversions",
  "jiff-sqlx",
  "lazy-regex",
@@ -1495,7 +1495,7 @@ dependencies = [
  "gefolge-web-lib",
  "heliocron",
  "itertools 0.15.0",
- "jiff 1.0.3",
+ "jiff 1.1.0",
  "jiff-chrono-conversions",
  "peter-ipc",
  "rand 0.10.4",
@@ -2221,12 +2221,12 @@ dependencies = [
 
 [[package]]
 name = "jiff"
-version = "1.0.3"
+version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
+checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
 dependencies = [
- "jiff-core 1.0.2",
- "jiff-static 1.0.3",
+ "jiff-core 1.1.0",
+ "jiff-static 1.1.0",
  "jiff-tzdb-platform 1.0.0",
  "log",
  "portable-atomic",
@@ -2242,7 +2242,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "00cbea23f0508f2a044c319b8f6e43363d83b07fa983df4a3c5d900d1cd7569b"
 dependencies = [
  "chrono",
- "jiff 1.0.3",
+ "jiff 1.1.0",
  "thiserror 2.0.21",
 ]
 
@@ -2257,9 +2257,9 @@ dependencies = [
 
 [[package]]
 name = "jiff-core"
-version = "1.0.2"
+version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d44c923edf2bf456a982253f1a9ee1f6e89e421dffd0065d9b9a581da0def58f"
+checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
 dependencies = [
  "log",
 ]
@@ -2270,7 +2270,7 @@ version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a4996ad290ff7f7081becdda47e28556fbebb81618c599eac5d09182b5a60e38"
 dependencies = [
- "jiff 1.0.3",
+ "jiff 1.1.0",
  "sqlx",
 ]
 
@@ -2288,11 +2288,11 @@ dependencies = [
 
 [[package]]
 name = "jiff-static"
-version = "1.0.3"
+version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4996f71e569e3a3e32b925c28ef8f0027dc30bb1d594b33eeda409eea185f5c8"
+checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
 dependencies = [
- "jiff-core 1.0.2",
+ "jiff-core 1.1.0",
  "proc-macro2",
  "quote",
  "syn 3.0.10",
@@ -4007,7 +4007,7 @@ dependencies = [
  "indexmap 1.9.3",
  "indexmap 2.14.2",
  "jiff 0.2.46",
- "jiff 1.0.3",
+ "jiff 1.1.0",
  "schemars 0.9.0",
  "schemars 1.2.3",
  "serde_core",
@@ -5435,7 +5435,7 @@ dependencies = [
 [[package]]
 name = "wheel"
 version = "0.16.0"
-source = "git+https://github.com/fenhl/wheel#66902456ddc1a077fdd615fce76d0ef81a19baa6"
+source = "git+https://github.com/fenhl/wheel#af700d50e994daa177166e43c13c20968dd3b509"
 dependencies = [
  "async-proto",
  "clap 4.6.10",
@@ -5458,7 +5458,7 @@ dependencies = [
 [[package]]
 name = "wheel-derive"
 version = "0.16.0"
-source = "git+https://github.com/fenhl/wheel#66902456ddc1a077fdd615fce76d0ef81a19baa6"
+source = "git+https://github.com/fenhl/wheel#af700d50e994daa177166e43c13c20968dd3b509"
 dependencies = [
  "itertools 0.15.0",
  "proc-macro2",
@@ -5506,7 +5506,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.48.0",
 ]
 
 [[package]]
