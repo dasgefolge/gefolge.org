@@ -300,7 +300,7 @@ class Programmpunkt:
             except Exception:
                 return markupsafe.Markup('<p>(Fehler: Bracket konnte nicht geladen werden)</p>')
         elif 'startgg' in self.data:
-            api_data = simplejson.loads(subprocess.run(['/home/fenhl/bin/gefolge-web-back', 'startgg-event-info', self.data['startgg'].value()], check=True).stdout, use_decimal=True)
+            api_data = simplejson.loads(subprocess.run(['/home/fenhl/bin/gefolge-web-back', 'startgg-event-info', self.data['startgg'].value()], stdout=subprocess.PIPE, encoding='utf-8', check=True).stdout, use_decimal=True)
             if len(api_data['event']['phases']) == 1 and len(api_data['event']['phaseGroups']) == 1:
                 # link directly to the bracket
                 url = f'https://start.gg/{api_data["event"]["slug"]}/brackets/{api_data["event"]["phases"][0]["id"]}/{api_data["event"]["phaseGroups"][0]["id"]}'
