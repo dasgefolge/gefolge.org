@@ -1,0 +1,11 @@
+query EventDataQuery($id: ID!) {
+    event(id: $id) {
+        slug
+        phases {
+            id
+        }
+        phaseGroups {
+            id
+        }
+    }
+}

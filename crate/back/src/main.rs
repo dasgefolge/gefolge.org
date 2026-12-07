@@ -4,8 +4,11 @@ use {
         fmt,
         io::stdout,
         str::FromStr as _,
+        time::Duration,
     },
     futures::stream::TryStreamExt as _,
+    gefolge_web_lib::config::Config,
+    graphql_client::GraphQLQuery,
     jiff::Timestamp,
     jiff_sqlx::ToSqlx as _,
     serde::Serialize,
@@ -16,7 +19,10 @@ use {
         PgPool,
         postgres::PgConnectOptions,
     },
+    wheel::traits::ReqwestResponseExt as _,
 };
+
+mod startgg;
 
 #[derive(clap::Subcommand)]
 enum StringDbSubcommand {
@@ -85,14 +91,25 @@ enum Args {
     Profiles(UserIdDbSubcommand),
     #[clap(subcommand)]
     UserData(UserIdDbSubcommand),
+    StartggEventInfo {
+        id: startgg::ID,
+    },
 }
 
 #[derive(Debug, thiserror::Error)]
 enum Error {
+    #[error(transparent)] Config(#[from] gefolge_web_lib::config::Error),
     #[error(transparent)] Json(#[from] serde_json::Error),
+    #[error(transparent)] Reqwest(#[from] reqwest::Error),
+    #[error(transparent)] ResponseJson(#[from] wheel::traits::ResponseJsonError),
+    #[error(transparent)] ResponseStatus(#[from] wheel::traits::ResponseStatusError),
     #[error(transparent)] Sql(#[from] sqlx::Error),
+    #[error("{} GraphQL errors", .0.len())]
+    GraphQL(Vec<graphql_client::Error>),
     #[error("a JSON argument did not match the expected format")]
     JsonFormat,
+    #[error("GraphQL response returned neither `data` nor `errors`")]
+    NoDataNoErrors,
 }
 
 #[wheel::main(debug)]
@@ -193,6 +210,29 @@ async fn main(args: Args) -> Result<i32, Error> {
         },
         Args::UserData(UserIdDbSubcommand::Set { id, value }) => { sqlx::query!("INSERT INTO json_user_data (id, value) VALUES ($1, $2) ON CONFLICT (id) DO UPDATE SET value = EXCLUDED.value", i64::from(id), value).execute(&db_pool).await?; }
         Args::UserData(UserIdDbSubcommand::SetIfNotExists { id, value }) => { sqlx::query!("INSERT INTO json_user_data (id, value) VALUES ($1, $2) ON CONFLICT (id) DO NOTHING", i64::from(id), value).execute(&db_pool).await?; }
+        Args::StartggEventInfo { id } => {
+            let config = Config::load().await?;
+            let http_client = reqwest::Client::builder()
+                .user_agent(concat!("GefolgeWeb/", env!("CARGO_PKG_VERSION")))
+                .timeout(Duration::from_secs(30))
+                .use_rustls_tls()
+                .hickory_dns(true)
+                .https_only(true)
+                .build()?;
+            let graphql_client::Response { data, errors, extensions: _ } = http_client.post("https://api.start.gg/gql/alpha")
+                .bearer_auth(&config.startgg)
+                .json(&startgg::EventDataQuery::build_query(startgg::event_data_query::Variables { id }))
+                .send().await?
+                .detailed_error_for_status().await?
+                .json_with_text_in_error::<graphql_client::Response<serde_json::Value>>().await?;
+            let data = match (data, errors) {
+                (Some(_), Some(errors)) if !errors.is_empty() => Err(Error::GraphQL(errors)),
+                (Some(data), _) => Ok(data),
+                (None, Some(errors)) => Err(Error::GraphQL(errors)),
+                (None, None) => Err(Error::NoDataNoErrors),
+            }?;
+            serde_json::to_writer(stdout(), &data)?;
+        }
     }
     Ok(0)
 }

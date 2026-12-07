@@ -36,6 +36,7 @@ pub struct Config {
     pub discord: Discord,
     pub github_webhook_secret: String,
     pub secret_key: String,
+    pub startgg: String,
     #[cfg(feature = "peter")] pub(crate) twitch: twitch::Config,
 }
 
@@ -74,6 +75,7 @@ impl Config {
             },
             github_webhook_secret: String::default(),
             secret_key: format!("t3eK7qRKGPjypcqbFuWIB+KYuH4AZyl4T2YvWEIDSeRyTvotbNcPT87ZoXnMikF4beVEW52kTgmd598k5mgXqA=="),
+            startgg: String::default(),
             #[cfg(feature = "peter")] twitch: twitch::Config::dummy(),
         }
     }

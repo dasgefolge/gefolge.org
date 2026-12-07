@@ -1,4 +1,5 @@
 import re
+import subprocess
 
 import challonge # PyPI: pychallonge
 import flask # PyPI: Flask
@@ -7,6 +8,7 @@ import icalendar # PyPI: icalendar
 import markupsafe # PyPI: MarkupSafe
 import more_itertools # PyPI: more-itertools
 import pytz # PyPI: pytz
+import simplejson # PyPI: simplejson
 import wtforms # PyPI: WTForms
 
 import class_key # https://github.com/fenhl/python-class-key
@@ -298,19 +300,7 @@ class Programmpunkt:
             except Exception:
                 return markupsafe.Markup('<p>(Fehler: Bracket konnte nicht geladen werden)</p>')
         elif 'startgg' in self.data:
-            api_data = gefolge_web.util.startgg_api("""
-                query($id: ID!) {
-                    event(id: $id) {
-                        slug
-                        phases {
-                            id
-                        }
-                        phaseGroups {
-                            id
-                        }
-                    }
-                }
-            """, id=self.data['startgg'].value())
+            api_data = simplejson.loads(subprocess.run(['/home/fenhl/bin/gefolge-web-back', 'startgg-event-info', self.data['startgg'].value()], check=True).stdout, use_decimal=True)
             if len(api_data['event']['phases']) == 1 and len(api_data['event']['phaseGroups']) == 1:
                 # link directly to the bracket
                 url = f'https://start.gg/{api_data["event"]["slug"]}/brackets/{api_data["event"]["phases"][0]["id"]}/{api_data["event"]["phaseGroups"][0]["id"]}'

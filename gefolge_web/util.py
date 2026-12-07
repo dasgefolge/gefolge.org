@@ -5,12 +5,10 @@ import enum
 import functools
 import pathlib
 import re
-import subprocess
 import traceback
 
 import dateutil.parser # PyPI: python-dateutil
 import flask # PyPI: Flask
-import gql # PyPI: --pre gql[all]
 import markupsafe # PyPI: MarkupSafe
 import more_itertools # PyPI: more-itertools
 import pytz # PyPI: pytz
@@ -33,8 +31,6 @@ User: {user}
 URL: {url}
 
 {tb}"""
-
-CACHE = {}
 
 @class_key.class_key()
 class Euro:
@@ -451,10 +447,6 @@ def setup(app):
             flask.g.reboot_timestamp = None
             flask.g.reboot_upgrade = None
             flask.g.reboot_end_time = None
-
-def startgg_api(query, **params):
-    query = gql.gql(query)
-    return CACHE['startggClient'].execute(query, variable_values=params)
 
 def template(template_name=None):
     def decorator(f):
