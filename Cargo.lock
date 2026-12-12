@@ -173,7 +173,7 @@ dependencies = [
  "byteorder",
  "fallible_collections",
  "futures",
- "jiff 1.1.0",
+ "jiff 1.1.1",
  "semver",
  "thiserror 2.0.21",
  "tokio",
@@ -1446,12 +1446,12 @@ dependencies = [
  "hmac 0.13.0",
  "itermore",
  "itertools 0.15.0",
- "jiff 1.1.0",
+ "jiff 1.1.1",
  "jiff-sqlx",
  "lazy-regex",
  "log-lock",
  "pulldown-cmark 0.13.0",
- "rand 0.10.4",
+ "rand 0.10.5",
  "reqwest 0.13.5",
  "ricochet-robots-websocket",
  "rocket",
@@ -1459,7 +1459,7 @@ dependencies = [
  "rocket_csrf",
  "rocket_oauth2",
  "rocket_ws",
- "rustls 0.23.46",
+ "rustls 0.23.48",
  "semver",
  "serde",
  "serde_json_path_to_error",
@@ -1483,7 +1483,7 @@ dependencies = [
  "futures",
  "gefolge-web-lib",
  "graphql_client",
- "jiff 1.1.0",
+ "jiff 1.1.1",
  "jiff-sqlx",
  "reqwest 0.13.5",
  "serde",
@@ -1505,14 +1505,14 @@ dependencies = [
  "enumset",
  "futures",
  "itertools 0.15.0",
- "jiff 1.1.0",
+ "jiff 1.1.1",
  "jiff-chrono-conversions",
  "jiff-sqlx",
  "lazy-regex",
  "nonempty-collections",
  "num-traits",
  "quantum-werewolf",
- "rand 0.10.4",
+ "rand 0.10.5",
  "reqwest 0.13.5",
  "ricochet-robots-websocket",
  "rocket",
@@ -1542,10 +1542,10 @@ dependencies = [
  "gefolge-web-lib",
  "heliocron",
  "itertools 0.15.0",
- "jiff 1.1.0",
+ "jiff 1.1.1",
  "jiff-chrono-conversions",
  "peter-ipc",
- "rand 0.10.4",
+ "rand 0.10.5",
  "serenity",
  "sqlx",
  "thiserror 2.0.21",
@@ -1841,7 +1841,7 @@ dependencies = [
  "idna",
  "ipnet",
  "jni",
- "rand 0.10.4",
+ "rand 0.10.5",
  "thiserror 2.0.21",
  "tinyvec",
  "tokio",
@@ -1861,7 +1861,7 @@ dependencies = [
  "jni",
  "once_cell",
  "prefix-trie",
- "rand 0.10.4",
+ "rand 0.10.5",
  "ring",
  "thiserror 2.0.21",
  "tinyvec",
@@ -1886,7 +1886,7 @@ dependencies = [
  "ndk-context",
  "once_cell",
  "parking_lot 0.12.5",
- "rand 0.10.4",
+ "rand 0.10.5",
  "resolv-conf",
  "smallvec",
  "system-configuration 0.8.0",
@@ -2017,7 +2017,7 @@ dependencies = [
  "hyper",
  "hyper-util",
  "log",
- "rustls 0.23.46",
+ "rustls 0.23.48",
  "rustls-native-certs",
  "tokio",
  "tokio-rustls 0.26.6",
@@ -2322,12 +2322,12 @@ dependencies = [
 
 [[package]]
 name = "jiff"
-version = "1.1.0"
+version = "1.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
+checksum = "9d5393684dfd5427b4d4082e58d89fcbf1d7ed781ccb099fa4abd2274a77c2ec"
 dependencies = [
- "jiff-core 1.1.0",
- "jiff-static 1.1.0",
+ "jiff-core 1.1.1",
+ "jiff-static 1.1.1",
  "jiff-tzdb-platform 1.0.0",
  "log",
  "portable-atomic",
@@ -2343,7 +2343,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "00cbea23f0508f2a044c319b8f6e43363d83b07fa983df4a3c5d900d1cd7569b"
 dependencies = [
  "chrono",
- "jiff 1.1.0",
+ "jiff 1.1.1",
  "thiserror 2.0.21",
 ]
 
@@ -2358,9 +2358,9 @@ dependencies = [
 
 [[package]]
 name = "jiff-core"
-version = "1.1.0"
+version = "1.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
+checksum = "b1f918f02a7e79250969f68b51dd20caaf737427f9d48d66067690338cbce62c"
 dependencies = [
  "log",
 ]
@@ -2371,7 +2371,7 @@ version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a4996ad290ff7f7081becdda47e28556fbebb81618c599eac5d09182b5a60e38"
 dependencies = [
- "jiff 1.1.0",
+ "jiff 1.1.1",
  "sqlx",
 ]
 
@@ -2389,11 +2389,11 @@ dependencies = [
 
 [[package]]
 name = "jiff-static"
-version = "1.1.0"
+version = "1.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
+checksum = "b59343d353d716f83000dd6cb7aad197cdb44001e4ada78d71f93d4e57bb851b"
 dependencies = [
- "jiff-core 1.1.0",
+ "jiff-core 1.1.1",
  "proc-macro2",
  "quote",
  "syn 3.0.10",
@@ -3255,7 +3255,7 @@ dependencies = [
  "quinn-proto",
  "quinn-udp",
  "rustc-hash",
- "rustls 0.23.46",
+ "rustls 0.23.48",
  "socket2",
  "thiserror 2.0.21",
  "tokio",
@@ -3273,11 +3273,11 @@ dependencies = [
  "bytes",
  "getrandom 0.4.3",
  "lru-slab",
- "rand 0.10.4",
+ "rand 0.10.5",
  "rand_pcg",
  "ring",
  "rustc-hash",
- "rustls 0.23.46",
+ "rustls 0.23.48",
  "rustls-pki-types",
  "slab",
  "thiserror 2.0.21",
@@ -3328,9 +3328,9 @@ dependencies = [
 
 [[package]]
 name = "rand"
-version = "0.10.4"
+version = "0.10.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
+checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
 dependencies = [
  "chacha20",
  "getrandom 0.4.3",
@@ -3471,7 +3471,7 @@ dependencies = [
  "percent-encoding",
  "pin-project-lite",
  "quinn",
- "rustls 0.23.46",
+ "rustls 0.23.48",
  "rustls-pki-types",
  "serde",
  "serde_json",
@@ -3517,7 +3517,7 @@ dependencies = [
  "percent-encoding",
  "pin-project-lite",
  "quinn",
- "rustls 0.23.46",
+ "rustls 0.23.48",
  "rustls-pki-types",
  "rustls-platform-verifier",
  "serde",
@@ -3614,7 +3614,7 @@ dependencies = [
  "ref-cast",
  "rocket_codegen",
  "rocket_http",
- "rustls 0.23.46",
+ "rustls 0.23.48",
  "serde",
  "serde_json",
  "state",
@@ -3791,9 +3791,9 @@ dependencies = [
 
 [[package]]
 name = "rustls"
-version = "0.23.46"
+version = "0.23.48"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf"
+checksum = "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8"
 dependencies = [
  "aws-lc-rs",
  "log",
@@ -3838,7 +3838,7 @@ dependencies = [
  "jni",
  "log",
  "once_cell",
- "rustls 0.23.46",
+ "rustls 0.23.48",
  "rustls-native-certs",
  "rustls-platform-verifier-android",
  "rustls-webpki 0.103.17",
@@ -3988,9 +3988,9 @@ dependencies = [
 
 [[package]]
 name = "serde"
-version = "1.0.229"
+version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
 dependencies = [
  "serde_core",
  "serde_derive",
@@ -3998,9 +3998,9 @@ dependencies = [
 
 [[package]]
 name = "serde_core"
-version = "1.0.229"
+version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
 dependencies = [
  "serde_derive",
 ]
@@ -4016,9 +4016,9 @@ dependencies = [
 
 [[package]]
 name = "serde_derive"
-version = "1.0.229"
+version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -4112,7 +4112,7 @@ dependencies = [
  "indexmap 1.9.3",
  "indexmap 2.14.2",
  "jiff 0.2.46",
- "jiff 1.1.0",
+ "jiff 1.1.1",
  "schemars 0.9.0",
  "schemars 1.2.3",
  "serde_core",
@@ -4400,7 +4400,7 @@ dependencies = [
  "log",
  "memchr",
  "percent-encoding",
- "rustls 0.23.46",
+ "rustls 0.23.48",
  "serde",
  "serde_json",
  "sha2 0.11.3",
@@ -4501,7 +4501,7 @@ dependencies = [
  "log",
  "md-5",
  "memchr",
- "rand 0.10.4",
+ "rand 0.10.5",
  "serde",
  "serde_json",
  "sha2 0.11.3",
@@ -4862,7 +4862,7 @@ version = "0.26.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c9cc2678c2cdd569ef8215e2afd7954ada2ae20b4fdd2c5fe6139a3b02d105db"
 dependencies = [
- "rustls 0.23.46",
+ "rustls 0.23.48",
  "tokio",
 ]
 
@@ -4901,7 +4901,7 @@ checksum = "17a073bfed563fa236697a068031408a93cd9522e08abf9933ead3e73411bd71"
 dependencies = [
  "futures-util",
  "log",
- "rustls 0.23.46",
+ "rustls 0.23.48",
  "rustls-pki-types",
  "tokio",
  "tokio-rustls 0.26.6",
@@ -5169,8 +5169,8 @@ dependencies = [
  "http",
  "httparse",
  "log",
- "rand 0.10.4",
- "rustls 0.23.46",
+ "rand 0.10.5",
+ "rustls 0.23.48",
  "rustls-pki-types",
  "sha1 0.11.0",
  "thiserror 2.0.21",
@@ -5186,7 +5186,7 @@ dependencies = [
  "futures",
  "itertools 0.14.0",
  "reqwest 0.13.5",
- "rustls 0.23.46",
+ "rustls 0.23.48",
  "serde",
  "serde_json_path_to_error",
  "thiserror 2.0.21",
@@ -5540,7 +5540,7 @@ dependencies = [
 [[package]]
 name = "wheel"
 version = "0.16.0"
-source = "git+https://github.com/fenhl/wheel#af700d50e994daa177166e43c13c20968dd3b509"
+source = "git+https://github.com/fenhl/wheel#7ee07f76cd7dc37d143f36427cb7dc75f17bd56e"
 dependencies = [
  "async-proto",
  "clap 4.6.10",
@@ -5563,7 +5563,7 @@ dependencies = [
 [[package]]
 name = "wheel-derive"
 version = "0.16.0"
-source = "git+https://github.com/fenhl/wheel#af700d50e994daa177166e43c13c20968dd3b509"
+source = "git+https://github.com/fenhl/wheel#7ee07f76cd7dc37d143f36427cb7dc75f17bd56e"
 dependencies = [
  "itertools 0.15.0",
  "proc-macro2",
@@ -5611,7 +5611,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.48.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
