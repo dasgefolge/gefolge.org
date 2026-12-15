@@ -126,7 +126,7 @@ pub enum Transaction {
     },
     SponsorWerewolfCard {
         amount: Euro,
-        faction: String, //TODO Faction enum or Option<Faction>?
+        faction: Option<String>, //TODO Faction enum?
         role: String,
         #[serde(with = "implicit_utc")]
         time: Timestamp,
