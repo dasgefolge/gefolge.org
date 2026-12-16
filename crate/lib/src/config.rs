@@ -9,7 +9,7 @@ use {
 };
 #[cfg(windows)] use {
     tokio::process::Command,
-    wheel::traits::AsyncCommandOutputExt as _,
+    wheel::process::AsyncCommandOutputExt as _,
 };
 #[cfg(not(windows))] use tokio as _; // unused except with `peter` feature
 #[cfg(feature = "peter")] use {
@@ -25,6 +25,7 @@ use {
 pub enum Error {
     #[error(transparent)] Io(#[from] wheel::io::Error),
     #[error(transparent)] Json(#[from] serde_json::Error),
+    #[cfg(windows)] #[error(transparent)] Process(#[from] wheel::process::Error),
     #[cfg(unix)]
     #[error("missing config file")]
     Missing,

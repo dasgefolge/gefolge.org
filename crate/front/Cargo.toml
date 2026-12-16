@@ -46,7 +46,7 @@ rocket-util = { git = "https://github.com/fenhl/rocket-util", features = ["reqwe
 rocket_csrf = { git = "https://github.com/fenhl/rocket_csrf", branch = "forms" }
 rocket_oauth2 = { git = "https://github.com/fenhl/rocket_oauth2", branch = "forms" }
 rocket_ws = { git = "https://github.com/fenhl/Rocket", branch = "forms" }
-rustls = { version = "0.23", default-features = false, features = ["ring"] }
+rustls = "0.23"
 semver = { version = "1", features = ["serde"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { package = "serde_json_path_to_error", version = "0.1" }

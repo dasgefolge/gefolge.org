@@ -796,7 +796,7 @@ async fn main(Args { port }: Args) -> Result<(), MainError> {
             default_panic_hook(info)
         }));
     }
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     let config = Config::load().await?;
     let discord_builder = serenity_utils::builder(config.discord.bot_token.clone()).await?;
     let db_pool = PgPool::connect_with(PgConnectOptions::default().username("fenhl").database("gefolge").application_name("gefolge-web")).await?;
