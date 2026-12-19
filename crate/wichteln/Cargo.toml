@@ -13,7 +13,7 @@ workspace = true
 clap = { version = "4", features = ["derive"] }
 gefolge-web-lib = { path = "../lib" }
 heliocron = { git = "https://github.com/fenhl/heliocron" }
-itertools = "0.15"
+itertools = "0.16"
 jiff = "1"
 jiff-chrono-conversions = "0.2"
 peter-ipc = { path = "../peter-ipc" }

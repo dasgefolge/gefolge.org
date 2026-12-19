@@ -32,7 +32,7 @@ futures = "0.3"
 gefolge-web-lib = { path = "../lib", features = ["peter"] }
 hmac = "0.13"
 itermore = { version = "0.8", features = ["array_chunks"] }
-itertools = "0.15"
+itertools = "0.16"
 jiff = "1"
 jiff-sqlx = { version = "1", features = ["postgres"] }
 lazy-regex = "3"

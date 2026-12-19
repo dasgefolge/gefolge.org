@@ -1428,7 +1428,7 @@ dependencies = [
  "git2",
  "hmac 0.13.0",
  "itermore",
- "itertools 0.15.0",
+ "itertools 0.16.0",
  "jiff 1.1.1",
  "jiff-sqlx",
  "lazy-regex",
@@ -1487,7 +1487,7 @@ dependencies = [
  "enum-iterator",
  "enumset",
  "futures",
- "itertools 0.15.0",
+ "itertools 0.16.0",
  "jiff 1.1.1",
  "jiff-chrono-conversions",
  "jiff-sqlx",
@@ -1524,7 +1524,7 @@ dependencies = [
  "clap 4.6.10",
  "gefolge-web-lib",
  "heliocron",
- "itertools 0.15.0",
+ "itertools 0.16.0",
  "jiff 1.1.1",
  "jiff-chrono-conversions",
  "peter-ipc",
@@ -2278,6 +2278,15 @@ name = "itertools"
 version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8b4baf93f58d4425749ca49a51c50ebab072c5df6994d08fed93541c331481dc"
+dependencies = [
+ "either",
+]
+
+[[package]]
+name = "itertools"
+version = "0.16.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "de7aab33a5f321dcd218eee5771b2b5fab21fcc09c39b40b7e2adb8fd882bfe8"
 dependencies = [
  "either",
 ]
@@ -5507,13 +5516,13 @@ dependencies = [
 [[package]]
 name = "wheel"
 version = "0.16.0"
-source = "git+https://github.com/fenhl/wheel#d96274da1896afa6dde9f763c320cc76a4fc7ab6"
+source = "git+https://github.com/fenhl/wheel#6da831ab1b87699120906423d4348afac13f0347"
 dependencies = [
  "async-proto",
  "clap 4.6.10",
  "clap_complete",
  "futures",
- "itertools 0.15.0",
+ "itertools 0.16.0",
  "noisy_float",
  "reqwest 0.13.5",
  "rocket",
@@ -5530,9 +5539,9 @@ dependencies = [
 [[package]]
 name = "wheel-derive"
 version = "0.16.0"
-source = "git+https://github.com/fenhl/wheel#d96274da1896afa6dde9f763c320cc76a4fc7ab6"
+source = "git+https://github.com/fenhl/wheel#6da831ab1b87699120906423d4348afac13f0347"
 dependencies = [
- "itertools 0.15.0",
+ "itertools 0.16.0",
  "proc-macro2",
  "quote",
  "syn 3.0.10",
@@ -5578,7 +5587,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.48.0",
 ]
 
 [[package]]

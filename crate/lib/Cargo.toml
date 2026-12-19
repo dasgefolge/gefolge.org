@@ -29,7 +29,7 @@ derive_more = { version = "2", features = ["deref", "into"] }
 enum-iterator = "2"
 enumset = { version = "1", features = ["serde"] }
 futures = "0.3"
-itertools = "0.15"
+itertools = "0.16"
 jiff = { version = "1", features = ["serde"] }
 jiff-chrono-conversions = { version = "0.2", optional = true }
 jiff-sqlx = { version = "1", features = ["postgres"], optional = true }
