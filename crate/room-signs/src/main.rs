@@ -30,7 +30,6 @@ use {
             AttendeeId,
             Event,
             LocationInfo,
-            Season,
         },
         user::User,
     },
@@ -42,10 +41,9 @@ enum IndexError {
     #[error(transparent)] Sql(#[from] sqlx::Error),
 }
 
-#[rocket::get("/")]
-async fn index(db_pool: &State<PgPool>) -> Result<Option<RawHtml<String>>, IndexError> {
+#[rocket::get("/<event_id>")]
+async fn room_signs(db_pool: &State<PgPool>, event_id: event::Id) -> Result<Option<RawHtml<String>>, IndexError> {
     let mut transaction = db_pool.begin().await?;
-    let event_id = event::Id { season: Season::Sommer, year: 2026 };
     let Some(event) = Event::load(&mut *transaction, event_id).await? else { return Ok(None) };
     let LocationInfo::Known(loc) = event.location_info(&mut transaction).await? else { return Ok(None) };
     Ok(Some(html! {
@@ -167,7 +165,7 @@ async fn rocket(config: &Config) -> Result<Rocket<rocket::Ignite>, MainError> {
         ..rocket::Config::default()
     }).merge(("port", 24817))) //TODO report issue for lack of typed interface to set port, see https://github.com/rwf2/Rocket/commit/fd294049c784cb52680a423616fadc29d57fa25b
     .mount("/", rocket::routes![
-        index,
+        room_signs,
     ])
     .manage(PgPool::connect_with(PgConnectOptions::default().username("fenhl").database("gefolge").application_name("gefolge-web")).await?)
     .launch().await?)

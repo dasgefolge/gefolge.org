@@ -7,7 +7,7 @@ resolver = "3"
 version = "2.0.0"
 authors = ["Fenhl <fenhl@fenhl.net>"]
 edition = "2024"
-rust-version = "1.95" # nixpkgs stable
+rust-version = "1.99" # nixpkgs stable
 
 [workspace.lints.rust]
 rust_2018_idioms = "deny"
