@@ -101,6 +101,7 @@ def setup(index):
             result = {
                 'end': f'{calendar_event.end:%Y-%m-%dT%H:%M:%S}',
                 'ibSubtitle': calendar_event.info_beamer_subtitle,
+                'ibText': calendar_event.info_beamer_text,
                 'start': f'{calendar_event.start:%Y-%m-%dT%H:%M:%S}',
                 'subtitle': calendar_event.subtitle,
                 'text': str(calendar_event)

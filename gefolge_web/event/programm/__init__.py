@@ -68,6 +68,10 @@ class CalendarEvent:
             return self.subtitle
 
     @property
+    def info_beamer_text(self):
+        return self.programmpunkt.data.get('ibText')
+
+    @property
     def subtitle(self):
         if isinstance(self.programmpunkt, Programmpunkt):
             return self.programmpunkt.subtitle
