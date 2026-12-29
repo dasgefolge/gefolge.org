@@ -318,7 +318,7 @@ async fn overview_page(db_pool: &PgPool, me: User, uri: Origin<'_>, csrf: Option
             }
             @if let LocationInfo::Known(_) = location_info {
                 : " • ";
-                a(href = uri!(rooms(id))) : "Zimmer";
+                a(href = uri!(rooms(new_id))) : "Zimmer";
             }
         }
         /*
@@ -1176,8 +1176,9 @@ pub(crate) async fn programm_post(discord_ctx: &State<RwFuture<DiscordCtx>>, db_
 
 #[rocket::get("/event/<id>/zimmer")]
 pub(crate) async fn rooms(db_pool: &State<PgPool>, me: Mensch, uri: Origin<'_>, id: NewId) -> Result<RawHtml<String>, StatusOrError<GetError>> {
+    let id = Id::from(id);
     let mut transaction = db_pool.begin().await.soe()?;
-    let Some(event) = Event::load(&mut *transaction, id.0).await.soe()? else { return Err(StatusOrError::Status(Status::NotFound)) };
+    let Some(event) = Event::load(&mut *transaction, id).await.soe()? else { return Err(StatusOrError::Status(Status::NotFound)) };
     if !me.is_mensch() && event.attendee(AttendeeId::Discord(me.id)).is_none() { return Err(StatusOrError::Status(Status::Unauthorized)) }
 
     let location_info = event.location_info(&mut transaction).await.soe()?;
@@ -1188,16 +1189,34 @@ pub(crate) async fn rooms(db_pool: &State<PgPool>, me: Mensch, uri: Origin<'_>, 
     };
 
     let content = html! {
-        h1 {: "Zimmerverteilung auf "; : event.to_html(id);}
+        h1 {
+            : "Zimmerverteilung auf ";
+            : event.to_html(id);
+        }
         @for (section_name, section) in info.rooms {
             h2: section_name;
             @for (room_name, room) in section {
                 h3: room_name;
-                ul {@for a in event.attendees().iter().filter(|a| a.room == Some(room_name))
-                    {li: a.to_html(transaction)}}
+                ul {
+                    @for attendee in event.attendees().iter() {
+                        @if attendee.room.as_ref().is_some_and(|room| *room == room_name) {
+                            li : attendee.to_html(&mut transaction).await.soe()?;
+                        }
+                    }
+                }
             }
         }
     };
 
-    Ok(page(transaction, me, uri, Sub(vec![html! { : "events";}, html! { : event.name(id);}, html! { : "Zimmer";}]), &format!("Zimmer — {}", event.name(id)), content).await.soe()?)
+    Ok(page(transaction, me, &uri, PageKind::Sub(vec![
+        html! {
+            : "events";
+        },
+        html! {
+            : event.name(id);
+        },
+        html! {
+            : "Zimmer";
+        },
+    ]), &format!("Zimmer — {}", event.name(id)), content).await.soe()?)
 }
