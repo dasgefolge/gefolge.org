@@ -1182,8 +1182,7 @@ pub(crate) async fn rooms(db_pool: &State<PgPool>, me: Mensch, uri: Origin<'_>, 
     if !me.is_mensch() && event.attendee(AttendeeId::Discord(me.id)).is_none() { return Err(StatusOrError::Status(Status::Unauthorized)) }
 
     let location_info = event.location_info(&mut transaction).await.soe()?;
-
-    let info = match location_info {
+    let location_info = match location_info {
         LocationInfo::Unknown | LocationInfo::Online => return Err(StatusOrError::Status(Status::NotFound)),
         LocationInfo::Known(info) => info,
     };
@@ -1193,18 +1192,25 @@ pub(crate) async fn rooms(db_pool: &State<PgPool>, me: Mensch, uri: Origin<'_>, 
             : "Zimmerverteilung auf ";
             : event.to_html(id);
         }
-        @for (section_name, section) in info.rooms.into_iter().sorted_by(|(k1, _), (k2, _)| k1.cmp(k2)) {
-            h2: section_name;
+        @for (section_name, section) in location_info.rooms.into_iter().sorted_by(|(k1, _), (k2, _)| k1.cmp(k2)) {
+            h2 : section_name;
             @for (room_name, room) in section.into_iter().sorted_by(|(k1, _), (k2, _)| k1.cmp(k2)) {
+                @let room_attendees = event.attendees()
+                    .iter()
+                    .filter(|attendee| attendee.room.as_ref().is_some_and(|room| *room == room_name))
+                    .collect_vec();
                 h3 {
                     : "Zimmer ";
                     : room_name;
+                    : " (";
+                    : usize::from(room.beds) - room_attendees.len();
+                    : " von ";
+                    : room.beds;
+                    : " Betten frei)";
                 }
                 ul {
-                    @for attendee in event.attendees() {
-                        @if attendee.room.as_ref().is_some_and(|room| *room == room_name) {
-                            li : attendee.to_html(&mut transaction).await.soe()?;
-                        }
+                    @for attendee in room_attendees {
+                        li : attendee.to_html(&mut transaction).await.soe()?;
                     }
                 }
             }
