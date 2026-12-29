@@ -1,5 +1,11 @@
 use {
-    std::collections::HashMap,
+    std::{
+        cmp::Ordering::{
+            self,
+            *,
+        },
+        collections::HashMap,
+    },
     enumset::EnumSet,
     futures::stream::TryStreamExt as _,
     itertools::Itertools as _,
@@ -1187,14 +1193,23 @@ pub(crate) async fn rooms(db_pool: &State<PgPool>, me: Mensch, uri: Origin<'_>, 
         LocationInfo::Known(info) => info,
     };
 
+    fn sort_numerically(left: &str, right: &str) -> Ordering {
+        match (left.parse::<i32>(), right.parse::<i32>()) {
+            (Err(_), Err(_)) => left.cmp(right),
+            (Err(_), Ok(_)) => Greater,
+            (Ok(_), Err(_)) => Less,
+            (Ok(left), Ok(right)) => left.cmp(&right),
+        }
+    }
+
     let content = html! {
         h1 {
             : "Zimmerverteilung auf ";
             : event.to_html(id);
         }
-        @for (section_name, section) in location_info.rooms.into_iter().sorted_by(|(k1, _), (k2, _)| k1.cmp(k2)) {
+        @for (section_name, section) in location_info.rooms.into_iter().sorted_by(|(k1, _), (k2, _)| sort_numerically(k1, k2)) {
             h2 : section_name;
-            @for (room_name, room) in section.into_iter().sorted_by(|(k1, _), (k2, _)| k1.cmp(k2)) {
+            @for (room_name, room) in section.into_iter().sorted_by(|(k1, _), (k2, _)| sort_numerically(k1, k2)) {
                 @let room_attendees = event.attendees()
                     .iter()
                     .filter(|attendee| attendee.room.as_ref().is_some_and(|room| *room == room_name))
