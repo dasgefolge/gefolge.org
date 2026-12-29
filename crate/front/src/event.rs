@@ -1193,12 +1193,15 @@ pub(crate) async fn rooms(db_pool: &State<PgPool>, me: Mensch, uri: Origin<'_>, 
             : "Zimmerverteilung auf ";
             : event.to_html(id);
         }
-        @for (section_name, section) in info.rooms {
+        @for (section_name, section) in info.rooms.into_iter().sorted_by(|(k1, _), (k2, _)| k1.cmp(k2)) {
             h2: section_name;
-            @for (room_name, room) in section {
-                h3: room_name;
+            @for (room_name, room) in section.into_iter().sorted_by(|(k1, _), (k2, _)| k1.cmp(k2)) {
+                h3 {
+                    : "Zimmer ";
+                    : room_name;
+                }
                 ul {
-                    @for attendee in event.attendees().iter() {
+                    @for attendee in event.attendees() {
                         @if attendee.room.as_ref().is_some_and(|room| *room == room_name) {
                             li : attendee.to_html(&mut transaction).await.soe()?;
                         }
