@@ -704,6 +704,7 @@ async fn rocket(port: Option<u16>, config: &Config, discord_ctx: serenity_utils:
         event::signup_guest_post,
         event::orga_post,
         event::programm_post,
+        event::rooms,
         games::index,
         games::werewolf_proxy_get_index,
         games::werewolf_proxy_get_children,

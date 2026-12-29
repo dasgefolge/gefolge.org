@@ -316,6 +316,10 @@ async fn overview_page(db_pool: &PgPool, me: User, uri: Origin<'_>, csrf: Option
                 : " • ";
                 a(href = format!("/event/{id}/mensch")) : "Menschen";
             }
+            @if let LocationInfo::Known(_) = location_info {
+                : " • ";
+                a(href = uri!(rooms(id))) : "Zimmer";
+            }
         }
         /*
         <p>
@@ -1168,4 +1172,32 @@ pub(crate) async fn programm_post(discord_ctx: &State<RwFuture<DiscordCtx>>, db_
     } else {
         RedirectOrContent::Content(overview_page(db_pool, me.into(), uri, csrf.as_ref(), id, &form.context).await.map_err(StatusOrError::err_into)?)
     })
+}
+
+#[rocket::get("/event/<id>/zimmer")]
+pub(crate) async fn rooms(db_pool: &State<PgPool>, me: Mensch, uri: Origin<'_>, id: NewId) -> Result<RawHtml<String>, StatusOrError<GetError>> {
+    let mut transaction = db_pool.begin().await.soe()?;
+    let Some(event) = Event::load(&mut *transaction, id.0).await.soe()? else { return Err(StatusOrError::Status(Status::NotFound)) };
+    if !me.is_mensch() && event.attendee(AttendeeId::Discord(me.id)).is_none() { return Err(StatusOrError::Status(Status::Unauthorized)) }
+
+    let location_info = event.location_info(&mut transaction).await.soe()?;
+
+    let info = match location_info {
+        LocationInfo::Unknown | LocationInfo::Online => return Err(StatusOrError::Status(Status::NotFound)),
+        LocationInfo::Known(info) => info,
+    };
+
+    let content = html! {
+        h1 {: "Zimmerverteilung auf "; : event.to_html(id);}
+        @for (section_name, section) in info.rooms {
+            h2: section_name;
+            @for (room_name, room) in section {
+                h3: room_name;
+                ul {@for a in event.attendees().iter().filter(|a| a.room == Some(room_name))
+                    {li: a.to_html(transaction)}}
+            }
+        }
+    };
+
+    Ok(page(transaction, me, uri, Sub(vec![html! { : "events";}, html! { : event.name(id);}, html! { : "Zimmer";}]), &format!("Zimmer — {}", event.name(id)), content).await.soe()?)
 }
