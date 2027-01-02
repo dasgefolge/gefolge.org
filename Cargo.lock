@@ -175,7 +175,7 @@ dependencies = [
  "futures",
  "jiff 1.1.1",
  "semver",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tokio",
  "tokio-tungstenite 0.21.0",
  "tokio-tungstenite 0.30.0",
@@ -1395,7 +1395,7 @@ dependencies = [
  "jiff-chrono-conversions",
  "serenity",
  "sqlx",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "wheel",
 ]
 
@@ -1410,7 +1410,7 @@ dependencies = [
  "rocket-util",
  "serenity",
  "sqlx",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tokio",
  "wheel",
 ]
@@ -1435,7 +1435,7 @@ dependencies = [
  "log-lock",
  "pulldown-cmark 0.13.0",
  "rand 0.10.5",
- "reqwest 0.13.5",
+ "reqwest 0.13.6",
  "ricochet-robots-websocket",
  "rocket",
  "rocket-util",
@@ -1451,7 +1451,7 @@ dependencies = [
  "serenity-utils",
  "sha2 0.11.3",
  "sqlx",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tokio",
  "toml 1.2.3+spec-1.1.0",
  "url",
@@ -1468,13 +1468,13 @@ dependencies = [
  "graphql_client",
  "jiff 1.1.1",
  "jiff-sqlx",
- "reqwest 0.13.5",
+ "reqwest 0.13.6",
  "serde",
  "serde_json",
  "serde_plain",
  "serenity",
  "sqlx",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "wheel",
 ]
 
@@ -1496,7 +1496,7 @@ dependencies = [
  "num-traits",
  "quantum-werewolf",
  "rand 0.10.5",
- "reqwest 0.13.5",
+ "reqwest 0.13.6",
  "ricochet-robots-websocket",
  "rocket",
  "rocket-basicauth",
@@ -1509,7 +1509,7 @@ dependencies = [
  "serenity",
  "serenity-utils",
  "sqlx",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tokio",
  "twitch_helix",
  "url",
@@ -1531,7 +1531,7 @@ dependencies = [
  "rand 0.10.5",
  "serenity",
  "sqlx",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "wheel",
 ]
 
@@ -1597,14 +1597,13 @@ dependencies = [
 
 [[package]]
 name = "git2"
-version = "0.21.0"
+version = "0.22.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ddddbf932745a6be37109b6112d3ee09696106f848449069d3a57bba937ab82e"
+checksum = "c497be5cd0f0d090cea6eb2dfc4a241900a884379509ab78d7cca2a30f5b8150"
 dependencies = [
  "bitflags 2.13.2",
  "libc",
  "libgit2-sys",
- "log",
 ]
 
 [[package]]
@@ -1825,7 +1824,7 @@ dependencies = [
  "ipnet",
  "jni",
  "rand 0.10.5",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tinyvec",
  "tokio",
  "tracing",
@@ -1846,7 +1845,7 @@ dependencies = [
  "prefix-trie",
  "rand 0.10.5",
  "ring",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tinyvec",
  "tracing",
  "url",
@@ -1873,7 +1872,7 @@ dependencies = [
  "resolv-conf",
  "smallvec",
  "system-configuration",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tokio",
  "tracing",
 ]
@@ -2010,9 +2009,9 @@ dependencies = [
 
 [[package]]
 name = "hyper-util"
-version = "0.1.22"
+version = "0.1.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a"
+checksum = "3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c89977614a2a7"
 dependencies = [
  "base64 0.23.1",
  "bytes",
@@ -2337,7 +2336,7 @@ checksum = "00cbea23f0508f2a044c319b8f6e43363d83b07fa983df4a3c5d900d1cd7569b"
 dependencies = [
  "chrono",
  "jiff 1.1.1",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2434,7 +2433,7 @@ dependencies = [
  "jni-sys",
  "log",
  "simd_cesu8",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "windows-link 0.100.0",
 ]
 
@@ -2534,9 +2533,9 @@ checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
 name = "libgit2-sys"
-version = "0.18.9+1.9.8"
+version = "0.19.0+2.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a4315c5691563638d32059b225706b6c84ebff27805b2cdab83887371c4e5db3"
+checksum = "0124c60fca92c1c21f68e342143c8f40e8731af94856c6bfde41ef0ee2de0750"
 dependencies = [
  "cc",
  "libc",
@@ -2994,7 +2993,7 @@ dependencies = [
  "gefolge-web-lib",
  "serenity",
  "serenity-utils",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -3249,7 +3248,7 @@ dependencies = [
  "rustc-hash",
  "rustls 0.23.49",
  "socket2",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tokio",
  "tracing",
  "web-time",
@@ -3272,7 +3271,7 @@ dependencies = [
  "rustls 0.23.49",
  "rustls-pki-types",
  "slab",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tinyvec",
  "tracing",
  "web-time",
@@ -3473,7 +3472,7 @@ dependencies = [
  "tokio-rustls 0.26.6",
  "tokio-util",
  "tower",
- "tower-http",
+ "tower-http 0.6.11",
  "tower-service",
  "url",
  "wasm-bindgen",
@@ -3485,9 +3484,9 @@ dependencies = [
 
 [[package]]
 name = "reqwest"
-version = "0.13.5"
+version = "0.13.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029"
+checksum = "0e0653e9e1f72c9407e6ce9b60f1b71b1a8a1d73ad6ba82a8060205ac785ebe6"
 dependencies = [
  "base64 0.23.1",
  "bytes",
@@ -3505,7 +3504,6 @@ dependencies = [
  "js-sys",
  "log",
  "mime",
- "once_cell",
  "percent-encoding",
  "pin-project-lite",
  "quinn",
@@ -3520,7 +3518,7 @@ dependencies = [
  "tokio-rustls 0.26.6",
  "tokio-util",
  "tower",
- "tower-http",
+ "tower-http 0.7.1",
  "tower-service",
  "url",
  "wasm-bindgen",
@@ -3558,7 +3556,7 @@ dependencies = [
  "rand 0.8.8",
  "ricochet-robots",
  "rocket_ws",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tokio",
  "tokio-tungstenite 0.30.0",
 ]
@@ -3642,11 +3640,11 @@ version = "0.2.17"
 source = "git+https://github.com/fenhl/rocket-util#3e8ee2c148c1df16554821cada7fbcae8dce17dd"
 dependencies = [
  "futures",
- "reqwest 0.13.5",
+ "reqwest 0.13.6",
  "rocket",
  "rocket-util-derive",
  "rocket_csrf",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tokio-util",
  "url",
 ]
@@ -4171,7 +4169,7 @@ dependencies = [
  "serenity",
  "serenity-utils-derive",
  "shlex 1.3.0",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tokio",
  "tokio-stream",
 ]
@@ -4393,7 +4391,7 @@ dependencies = [
  "serde_json",
  "sha2 0.11.3",
  "smallvec",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tokio",
  "tokio-stream",
  "tracing",
@@ -4435,7 +4433,7 @@ dependencies = [
  "sqlx-postgres",
  "sqlx-sqlite",
  "syn 2.0.119",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tokio",
  "url",
 ]
@@ -4462,7 +4460,7 @@ dependencies = [
  "sha1 0.11.0",
  "sha2 0.11.3",
  "sqlx-core",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tracing",
 ]
 
@@ -4496,7 +4494,7 @@ dependencies = [
  "smallvec",
  "sqlx-core",
  "stringprep",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tracing",
  "whoami",
 ]
@@ -4520,7 +4518,7 @@ dependencies = [
  "percent-encoding",
  "serde",
  "sqlx-core",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tracing",
  "url",
 ]
@@ -4709,11 +4707,11 @@ dependencies = [
 
 [[package]]
 name = "thiserror"
-version = "2.0.24"
+version = "2.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c21300cb2a837045128c2d4c73955e9e85128ad08d789c1b41c24ee1b116d8d6"
+checksum = "ea02127266918ef4da7ab8c4599b7fbd21e7bc6627fc2454b9834b3a17cfb7c6"
 dependencies = [
- "thiserror-impl 2.0.24",
+ "thiserror-impl 2.0.27",
 ]
 
 [[package]]
@@ -4729,13 +4727,14 @@ dependencies = [
 
 [[package]]
 name = "thiserror-impl"
-version = "2.0.24"
+version = "2.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a34eeede7ab47a68da2c8682932c532f95f05d48040854615b1abea0beb3f2a1"
+checksum = "8affb847cf9e2042115052c2c7103652ebffd3a83225849e2434b0266e7a0e1f"
 dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
+ "unicode-ident",
 ]
 
 [[package]]
@@ -4795,9 +4794,9 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 
 [[package]]
 name = "tokio"
-version = "1.55.0"
+version = "1.55.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e"
+checksum = "a24fcb985fb3225094813ef0a31bf46ac93c9cae3c875f0930cf111b55c347ec"
 dependencies = [
  "bytes",
  "libc",
@@ -5010,6 +5009,24 @@ version = "0.6.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840"
 dependencies = [
+ "bitflags 2.13.2",
+ "bytes",
+ "futures-util",
+ "http",
+ "http-body",
+ "pin-project-lite",
+ "tower",
+ "tower-layer",
+ "tower-service",
+ "url",
+]
+
+[[package]]
+name = "tower-http"
+version = "0.7.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "08a05a66a4fdd61cbbe0a1d755ffe0ca6aba159dd4820936a0ff8a8278245b9c"
+dependencies = [
  "async-compression",
  "bitflags 2.13.2",
  "bytes",
@@ -5018,6 +5035,7 @@ dependencies = [
  "http",
  "http-body",
  "http-body-util",
+ "percent-encoding",
  "pin-project-lite",
  "tokio",
  "tokio-util",
@@ -5149,7 +5167,7 @@ dependencies = [
  "rustls 0.23.49",
  "rustls-pki-types",
  "sha1 0.11.0",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -5161,11 +5179,11 @@ dependencies = [
  "chrono",
  "futures",
  "itertools 0.14.0",
- "reqwest 0.13.5",
+ "reqwest 0.13.6",
  "rustls 0.23.49",
  "serde",
  "serde_json_path_to_error",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tokio",
  "url",
 ]
@@ -5524,12 +5542,12 @@ dependencies = [
  "futures",
  "itertools 0.16.0",
  "noisy_float",
- "reqwest 0.13.5",
+ "reqwest 0.13.6",
  "rocket",
  "serde",
  "serde_json_path_to_error",
  "serde_path_to_error",
- "thiserror 2.0.24",
+ "thiserror 2.0.27",
  "tokio",
  "tokio-util",
  "tungstenite 0.21.0",
